@@ -2,6 +2,7 @@ import { collections } from "./data/collections";
 import { bathSets } from "./data/bathSets";
 import { showers } from "./data/showers";
 import { blogs } from "./data/blogs";
+import { regionalBathPages } from "./data/regionalBathPages";
 
 // regenerate sitemap once every 24 hours
 export const revalidate = 86400;
@@ -17,9 +18,14 @@ export default function sitemap() {
     { url: `${BASE_URL}/collections`, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE_URL}/bath-set`, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE_URL}/showers`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${BASE_URL}/become-a-dealer`, changeFrequency: "weekly", priority: 0.6 },
-    { url: `${BASE_URL}/blog`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${BASE_URL}/cp-bath-fitting-manufacturer-in-karnataka`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/become-a-dealer`, changeFrequency: "daily", priority: 0.6 },
+    { url: `${BASE_URL}/blog`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${BASE_URL}/cp-bath-fitting-manufacturer-in-karnataka`, changeFrequency: "daily", priority: 0.8 },
+    ...regionalBathPages.map(({ slug }) => ({
+      url: `${BASE_URL}/${slug}`,
+      changeFrequency: "daily",
+      priority: 0.8,
+    })),
   ].map((route) => ({
     ...route,
     lastModified: currentDate,

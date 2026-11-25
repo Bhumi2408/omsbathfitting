@@ -170,7 +170,7 @@ function Block({ block }) {
                     <td
                       key={i}
                       className={`px-5 sm:px-6 py-4 leading-6 ${
-                        i === 0
+                        i === 0 && block.emphasizeFirstColumn !== false
                           ? "font-semibold text-zinc-900"
                           : i === 1
                           ? "bg-[#f8f6f2] text-zinc-800"
