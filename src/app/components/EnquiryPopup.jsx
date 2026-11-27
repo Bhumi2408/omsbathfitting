@@ -9,12 +9,14 @@ const ACCESS_KEY_1 = "e0f2ad34-2eca-4d85-8063-ec6d51282ab8";
 const ACCESS_KEY_2 = "05158624-434e-406f-b368-9e98fc30dcf9";
 
 const DELAY_MS = 5000;
-// Once this is set the popup never opens again in this browser.
+// sessionStorage lives for one browser tab: the popup shows once per tab
+// across the whole site (page changes and reloads included), and shows again
+// only after the tab is closed and the site is opened in a new one.
 const SEEN_KEY = "oms_enquiry_popup_seen";
 
 function hasSeenPopup() {
   try {
-    return localStorage.getItem(SEEN_KEY) === "1";
+    return sessionStorage.getItem(SEEN_KEY) === "1";
   } catch {
     return false;
   }
@@ -22,7 +24,7 @@ function hasSeenPopup() {
 
 function markPopupSeen() {
   try {
-    localStorage.setItem(SEEN_KEY, "1");
+    sessionStorage.setItem(SEEN_KEY, "1");
   } catch {}
 }
 
